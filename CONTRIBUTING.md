@@ -1,5 +1,13 @@
 # Development cycle (dk2-revive)
 
+## Branching & PRs
+- `main` is protected by convention: **no direct commits**.
+- Branch names: `feature/<topic>`, `bugfix/<topic>`, `recon/<demo-name>`,
+  `docs/<topic>`. Open PRs at
+  https://github.com/free5ty1e/oculus-dk2-revive/compare and follow CI.
+- PR checklist: clean-room rules honored, wiki ingested, recon catalogs
+  updated, no binaries tracked.
+
 ## Loop
 1. Pick work from `docs/PLAN.md` phase table (respect the go/no-go gates).
 2. Branch per feature (`phase2-skeleton`, `recon-aaaculus`, ...).

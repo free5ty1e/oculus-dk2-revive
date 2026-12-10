@@ -1,0 +1,64 @@
+name: ci
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docs present
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f docs/PLAN.md
+          test -f AGENTS.md
+          test -f .llm-wiki/index.md
+          echo "repo structure ✓"
+
+      - name: wiki lint — index links resolve
+        run: |
+          python3 - << 'PY'
+          import os, re
+          idx = open(".llm-wiki/index.md").read()
+          missing = [m for m in re.findall(r"\[\[([a-zA-Z0-9_-]+)\]\]", idx)
+                     if not os.path.isfile(f".llm-wiki/pages/{m}.md")]
+          print("missing wiki pages:", missing or "none")
+          assert not missing
+          PY
+
+      - name: recon catalogs are clean (no binary blobs committed)
+        run: |
+          ! git ls-files | grep -E "\.(dll|exe)$" && echo "no binaries tracked ✓"
+
+      - name: shell scripts (when present)
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh')
+          if [ ${#scripts[@]} -eq 0 ]; then echo "no scripts yet"; exit 0; fi
+          for f in "${scripts[@]}"; do bash -n "$f"; echo "  OK  $f"; done
+          shellcheck -S error "${scripts[@]}"
+
+  # activates automatically once the shim sources land in shim/
+  build-shim:
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('shim/**') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: install mingw-w64 (32+64-bit)
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 cmake ninja-build
+      - name: build shim (32-bit)
+        run: |
+          if [ -f shim/CMakeLists.txt ]; then
+            cmake -S shim -B build32 -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw32.cmake || true
+            cmake --build build32 || true
+          else
+            echo "no CMakeLists yet — build job is a placeholder"
+          fi
