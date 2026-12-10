@@ -1,0 +1,21 @@
+---
+updated: 2026-12-10
+tags: [prior-art, revive, xrizer, monado, openhmd]
+---
+# Prior art & the modern stack
+
+- **Revive** (LibreVR/Revive, Windows, archived): translated Oculus PC SDK **1.x**
+  API → OpenVR as a drop-in DLL. Proof that a LibOVR API shim + compositor
+  delegation works, including per-app fixes. We extend the idea to the **0.4-0.8
+  DK2 SDKs** and to **Linux/Proton**.
+- **XRizer** (Nowan/Ivorium): OpenVR → OpenXR translation on Linux — same
+  translation-layer philosophy, opposite direction; useful reference for API
+  mapping discipline and test methodology.
+- **OpenHMD** (unmaintained 2026): its **DK2 driver is the proven classic**
+  (orientation + positional via camera). Bundled as a submodule by
+  SteamVR-OpenHMD.
+- **SteamVR-OpenHMD** (ChristophHaag, active): SteamVR driver plugin for OpenHMD;
+  `register.sh`/`unregister.sh` wire it into SteamVR (backs up vrsettings).
+- **Monado** (OpenXR): no DK2 driver found — fallback only.
+- **xr-hardware** (Monado utilities): maintained udev rules covering the DK2
+  HMD + camera — install for non-root USB access.
