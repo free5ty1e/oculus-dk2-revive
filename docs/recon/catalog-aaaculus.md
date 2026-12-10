@@ -1,0 +1,162 @@
+# Catalog: AaaaaAAaaaAAAaaAAAAaCULUS-pc
+_generated 2026-12-10T18:26:18-05:00 by tools/catalog.sh (static facts only)_
+
+## Executables
+### Awesome_DirectToRift.exe
+- machine: i386 (exe, 32-bit)
+- imports:
+  -  ADVAPI32.dll
+  -  KERNEL32.dll
+  -  USER32.dll
+
+### Awesome.exe
+- machine: i386 (exe, 32-bit)
+- imports:
+  -  ADVAPI32.dll
+  -  DNSAPI.dll
+  -  GDI32.dll
+  -  HID.DLL
+  -  IMM32.dll
+  -  IPHLPAPI.DLL
+  -  KERNEL32.dll
+  -  MSACM32.dll
+  -  ole32.dll
+  -  OLEAUT32.dll
+  -  OPENGL32.dll
+  -  SHELL32.dll
+  -  SHLWAPI.dll
+  -  USER32.dll
+  -  VERSION.dll
+  -  WINHTTP.dll
+  -  WINMM.dll
+  -  WS2_32.dll
+
+## VR-related DLLs (shim targets)
+### Awesome_Data/Plugins/OculusPlugin.dll
+- machine: i386 (32-bit)
+- imports:
+  -  ADVAPI32.dll
+  -  dbghelp.dll
+  -  dxgi.dll
+  -  GDI32.dll
+  -  KERNEL32.dll
+  -  OPENGL32.dll
+  -  SETUPAPI.dll
+  -  SHELL32.dll
+  -  USER32.dll
+  -  WINMM.dll
+  -  WS2_32.dll
+- LibOVR version markers:
+  - libOVR:0.4.4
+  - OVR_Destroy
+  - OVR_ForceSymmetricProj
+  - OVR_GamepadController
+  - OVR_GetDistortionCaps
+  - OVR_GetHMD
+  - OVR_GetRenderPose
+  - ovr_GetTimeInSeconds
+  - ovr_GetVersionString
+  - ovrHmd_AttachToWindow
+  - ovrHmd_BeginFrame
+  - ovrHmd_BeginFrameTiming
+  - ovrHmd_ConfigureRendering
+  - ovrHmd_ConfigureTracking
+  - ovrHmd_Create
+  - ovrHmd_CreateDebug
+  - ovrHmd_CreateDistortionMesh
+  - ovrHmd_Destroy
+  - ovrHmd_DestroyDistortionMesh
+  - ovrHmd_Detect
+  - ovrHmd_DismissHSWDisplay
+  - ovrHmd_EndFrame
+  - ovrHmd_EndFrameTiming
+  - ovrHmd_EndTiming
+  - ovrHmd_GetBool
+  - ovrHmd_GetEnabledCaps
+  - ovrHmd_GetEyePose
+  - ovrHmd_GetEyePoses
+  - ovrHmd_GetEyeTimewarpMatrices
+  - ovrHmd_GetFloat
+  - ovrHmd_GetFloatArray
+  - ovrHmd_GetFovTextureSize
+  - ovrHmd_GetFrameTiming
+  - ovrHmd_GetHSWDisplayState
+  - ovrHmd_GetInt
+  - ovrHmd_GetLastError
+  - ovrHmd_GetLatencyTest
+  - ovrHmd_GetLatencyTestResult
+  - ovrHmd_GetRenderDesc
+  - ovrHmd_GetRenderScaleAndOffset
+- export-name candidates (strings heuristic):
+  - OVRCreateDXGIFactory
+  - OVRCreateDXGIFactory1
+  - OVRCreateDXGIFactory2
+  - OVR_Destroy
+  - OVRDirect3DCreate9Ex
+  - OVR_ForceSymmetricProj
+  - OVR_GamepadController_Destroy
+  - OVR_GamepadController_GetAxis
+  - OVR_GamepadController_GetButton
+  - OVR_GamepadController_Initialize
+  - OVR_GamepadController_Update
+  - OVR_GetDistortionCaps
+  - OVR_GetHMD
+  - OVR_GetRenderPose
+  - OVRGetRTFilterVersion
+  - ovr_GetTimeInSeconds
+  - ovr_GetVersionString
+  - ovrHmd_AttachToWindow
+  - ovrHmd_BeginFrame
+  - ovrHmd_BeginFrameTiming
+  - ovrHmd_ConfigureRendering
+  - ovrHmd_ConfigureTracking
+  - ovrHmd_Create
+  - ovrHmd_CreateDebug
+  - ovrHmd_CreateDistortionMesh
+  - ovrHmd_Destroy
+  - ovrHmd_DestroyDistortionMesh
+  - ovrHmd_Detect
+  - ovrHmd_DismissHSWDisplay
+  - ovrHmd_EndFrame
+  - ovrHmd_EndFrameTiming
+  - ovrHmd_EndTiming
+  - ovrHmd_GetBool
+  - ovrHmd_GetEnabledCaps
+  - ovrHmd_GetEyePose
+  - ovrHmd_GetEyePoses
+  - ovrHmd_GetEyeTimewarpMatrices
+  - ovrHmd_GetFloat
+  - ovrHmd_GetFloatArray
+  - ovrHmd_GetFovTextureSize
+  - ovrHmd_GetFrameTiming
+  - ovrHmd_GetHSWDisplayState
+  - ovrHmd_GetInt
+  - ovrHmd_GetLastError
+  - ovrHmd_GetLatencyTest2DrawColor
+  - ovrHmd_GetLatencyTestResult
+  - ovrHmd_GetRenderDesc
+  - ovrHmd_GetRenderScaleAndOffset
+  - ovrHmd_GetString
+  - ovrHmd_GetTimewarpEyeMatrices
+  - ovrHmd_GetTrackingState
+  - ovrHmd_ProcessLatencyTest
+  - ovrHmd_RecenterPose
+  - ovrHmd_ResetFrameTiming
+  - ovrHmd_SetBool
+  - ovrHmd_SetEnabledCaps
+  - ovrHmd_SetFloat
+  - ovrHmd_SetFloatArray
+  - ovrHmd_SetInt
+  - ovrHmd_SetString
+
+## Mode markers (direct/extended evidence)
+### Awesome_Data/Managed/Assembly-CSharp.dll
+  - ExtendDesktop
+  - get_isDirectMode
+  - isDirectMode
+  - ovrHmd_AttachToWindow
+
+### Awesome_Data/Plugins/OculusPlugin.dll
+  - Hmd_AttachToWindow_1
+  - ovrHmd_AttachToWindow
+
