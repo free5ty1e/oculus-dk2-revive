@@ -1,0 +1,5 @@
+# analysis artifacts (never redistribute Oculus binaries)
+*.dll
+*.exe
+downloads/
+build/
