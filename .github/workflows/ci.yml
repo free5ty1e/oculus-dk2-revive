@@ -41,16 +41,15 @@ jobs:
   # activates automatically once the shim sources land in shim/
   build-shim:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('shim/**') != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: install mingw-w64 (32+64-bit)
         run: sudo apt-get update && sudo apt-get install -y mingw-w64 cmake ninja-build
-      - name: build shim (32-bit)
+      - name: build shim (32-bit; skipped until shim/ sources exist)
         run: |
           if [ -f shim/CMakeLists.txt ]; then
-            cmake -S shim -B build32 -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw32.cmake || true
-            cmake --build build32 || true
+            cmake -S shim -B build32 -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw32.cmake
+            cmake --build build32
           else
-            echo "no CMakeLists yet — build job is a placeholder"
+            echo "no shim sources yet — build job is a placeholder"
           fi
