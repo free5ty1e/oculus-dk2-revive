@@ -19,3 +19,13 @@ tags: [prior-art, revive, xrizer, monado, openhmd]
 - **Monado** (OpenXR): no DK2 driver found — fallback only.
 - **xr-hardware** (Monado utilities): maintained udev rules covering the DK2
   HMD + camera — install for non-root USB access.
+
+## The living reference rig
+The owner's **i7-4790K + GTX 580** machine (Win7-era, 16 GB DDR3) is the DK2's
+**original habitat** and the project's fidelity baseline: it still runs the
+real LibOVR 0.4-0.8 runtime and the archived demos natively. Historical Elite
+VR baseline: 60-75 fps low ("ran perfectly well" — owner). Modern Elite is
+Win10+-only (Steam dropped Win7 in 2024), so the old rig serves demos +
+reference behavior, not current titles. Anchors: GTX 580 = 1.58 TFLOPS /
+192 GB/s; 4790K 7z mt1 ≈ 5,000-5,300 MIPS (published typical) vs BC-250
+measured 3,256.
