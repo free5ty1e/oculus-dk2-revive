@@ -23,3 +23,14 @@ tags: [dk2, hardware, display, tracking]
 - Demos are Windows 32-bit mostly → Proton; our shim builds 32+64-bit.
 - Supervised sessions only (BC-250 GPU wedge history — see BC-250 wiki
   .llm-wiki/pages/gpu-compute.md).
+
+## Living-room deployment (planned)
+- BC-250 by the TV: DP-1 → TV (spectator mirror), DP-2 → DP-HDMI adapter →
+  DK2 control box → headset; **active USB 3 extensions** for control box +
+  camera (passive dies past ~3-5 m).
+- Camera IR environment is the living-room hazard (lamps/TV/sunlight) — dim
+  room, camera sightline to the seat.
+- 80 W idle + VR load: ventilation + smart plug for "VR mode".
+- Moonlight on the box also streams flat Mac games to the couch TV.
+- Order: validate the headset on the iMac Windows reference rig first, then
+  the living-room Linux stack (docs in the BC-250 repo, oculus-dk2-vr-on-bc250.md §8).
