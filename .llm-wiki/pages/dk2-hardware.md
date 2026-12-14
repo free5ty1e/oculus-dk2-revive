@@ -34,3 +34,10 @@ tags: [dk2, hardware, display, tracking]
 - Moonlight on the box also streams flat Mac games to the couch TV.
 - Order: validate the headset on the iMac Windows reference rig first, then
   the living-room Linux stack (docs in the BC-250 repo, oculus-dk2-vr-on-bc250.md §8).
+
+## Test-host display consideration (BC-250 single output)
+The BC-250 wires ONE video output: monitor XOR DK2. Phase 4 (OpenHMD tracking
+test) needs NO display (USB only). Phase 5-6 (SteamVR): DK2 takes the DP, and
+the desktop continues via Plasma's krfb-virtualmonitor/RDP (kwin 6.8 supports
+DRM leasing for the HMD connector). Full matrix: BC-250 repo,
+docs/plans/bc250-single-output-dk2-display.md.
