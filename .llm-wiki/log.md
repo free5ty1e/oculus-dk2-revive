@@ -17,3 +17,10 @@ libusb/hidapi + CPATH/LIBRARY_PATH + pc libdir fixes to /lib64) is proven
 end-to-end: udev uaccess rules → user-space USB → OpenHMD DK2 driver → live
 data. Phase 4 gate CLEARED. Next: SteamVR install (Steam GUI login),
 driver registration, HDMI connect, DRM-lease direct mode.
+## [2026-12-14] milestone | DK2 OPENED in user space — full USB chain verified
+openhmd_simple_example enumerates the real hardware: 'product: Rift (DK2)' +
+'positional tracking: yes' capability. udev uaccess rules work as designed.
+Position vec still zero — camera aiming/lighting (LED strip must face camera,
+0.5-1.5 m) or deeper OpenHMD camera-path debugging later; NOT blocking (Elite
+seated is rotation-dominant). SteamVR next: user GUI install (steamcmd
+anonymous rejected), then driver registration, HDMI connect, DRM lease.
