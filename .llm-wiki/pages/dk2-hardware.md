@@ -1,43 +1,63 @@
 ---
-updated: 2026-12-10
-tags: [dk2, hardware, display, tracking]
+updated: 2026-12-14
+tags: [dk2, hardware, connectors, control-box, camera, panel]
 ---
-# DK2 hardware facts
+# DK2 hardware — verified connector inventory & facts
 
-- Panel: Samsung 5.84" 1920×1080 OLED, **75 Hz**, low persistence, physically
-  **portrait** (rotation handled by driver distortion — as a dumb display it
-  looks sideways).
-- Video input: **HDMI** (DVI-D compatible). BC-250 has DisplayPort only →
-  DP→HDMI adapter required (owner has one). Risk: adapter must carry
-  1080p@75; if absent, 60 Hz works with more judder. Check
-  `/sys/class/drm/*/modes` for 1080p75 once connected.
-- Tracking: external **IR camera** (custom sensor, libusb — not UVC) + passive
-  LEDs on the headset. 6DoF positional tracking on Linux via OpenHMD.
-- USB: HMD control interface (HID) + camera — both need udev rules
-  (xr-hardware) for non-root access.
-- Latency: DK2 timewarp was the SDK's job; in our stack it is SteamVR's
-  compositor's job (delegated by design — see [[libovr-api-generations]]).
+**Ground truth sources:** the owner's physical inspection (2026-12-14, headset
+in hand), `lsusb` on the BC-250, the OpenHMD driver source (the protocol
+documentation), and Wikipedia's DK2 article. A prior claim in this wiki —
+"the DK2 control box has an HDMI pass-through output" — was **WRONG** and is
+corrected here. Do not re-assert it.
 
-## Test-host notes (BC-250)
-- ~6.1 TFLOPS iGPU (24 RDNA1 CUs) — DK2-era demos are trivial GPU-wise.
-- Demos are Windows 32-bit mostly → Proton; our shim builds 32+64-bit.
-- Supervised sessions only (BC-250 GPU wedge history — see BC-250 wiki
-  .llm-wiki/pages/gpu-compute.md).
+## Verified connector inventory (owner-verified 2026-12-14)
 
-## Living-room deployment (planned)
-- BC-250 by the TV: DP-1 → TV (spectator mirror), DP-2 → DP-HDMI adapter →
-  DK2 control box → headset; **active USB 3 extensions** for control box +
-  camera (passive dies past ~3-5 m).
-- Camera IR environment is the living-room hazard (lamps/TV/sunlight) — dim
-  room, camera sightline to the seat.
-- 80 W idle + VR load: ventilation + smart plug for "VR mode".
-- Moonlight on the box also streams flat Mac games to the couch TV.
-- Order: validate the headset on the iMac Windows reference rig first, then
-  the living-room Linux stack (docs in the BC-250 repo, oculus-dk2-vr-on-bc250.md §8).
+| Component | Ports/Connectors | Notes |
+|---|---|---|
+| **Control box** (inline on the cable assembly) | 2 circular ports: **DC power barrel** + **3.5 mm sync jack**; the cable assembly passes through molded (no connectors) | The PC-side HDMI + USB and the headset-side cable are ONE molded run through the box. Sync jack links to the camera for hardware sync. |
+| **Headset** (removable panel) | **3.5 mm circular sync port** + **USB port** | Under a removable faceplate panel. Accessory/sync bay. |
+| **Tracking camera** | **3.5 mm circular sync port** (→ box sync jack, owner-connected ✓) + **USB mini-B** (→ PC) | Camera = custom sensor, ID `2833:0021`; HMD control = `2833:2021`. |
+| **PC-side connectors** | HDMI (video) + USB (control/IMU) at the end of the molded cable | HDMI → panel via the box; USB → control + IMU + display-info HID. |
 
-## Test-host display consideration (BC-250 single output)
-The BC-250 wires ONE video output: monitor XOR DK2. Phase 4 (OpenHMD tracking
-test) needs NO display (USB only). Phase 5-6 (SteamVR): DK2 takes the DP, and
-the desktop continues via Plasma's krfb-virtualmonitor/RDP (kwin 6.8 supports
-DRM leasing for the HMD connector). Full matrix: BC-250 repo,
-docs/plans/bc250-single-output-dk2-display.md.
+**NO HDMI pass-through output exists on the DK2.** (The DK1's breakout box had
+one; the DK2 dropped it. Verified by owner inspection + Wikipedia's note that
+CV1 "omitted the need for the external control box".)
+
+## Verified USB IDs (BC-250 lsusb)
+- `2833:2021` — Rift DK2 HMD (control/IMU HID)
+- `2833:0021` — Rift DK2 tracking camera
+- udev: xr-hardware `70-xrhardware.rules` TAG+=uaccess covers both (owner-installed ✓)
+
+## Display chain facts (OpenHMD source, rift.c)
+- The DK2's **display info is delivered over USB HID feature reports**
+  (`RIFT_CMD_DISPLAY_INFO` → `pkt_sensor_display_info`: resolution, distortion
+  type/coefficients) — NOT via the HDMI EDID. The SDK used these for rendering
+  math; the panel's HDMI path is separate.
+- **Panel-enable is an open question**: the owner's test (box powered incl.
+  AC adapter, HDMI connected via DP→HDMI adapter) did not light the panel.
+  Historical DK2 extended-mode behavior suggests the panel can show a plain
+  HDMI signal, but the enable may require a USB-side command (Windows runtime
+  behavior). **Open**: needs a live test reading
+  `/sys/class/drm/card1-DP-1/status` with the chain connected (`connected` =
+  EDID negotiated; `disconnected` = adapter/box negotiation failure).
+- The tracking camera: OpenHMD opens it for 6DoF; needs `positional tracking:
+  yes` (capability confirmed in the example output ✓) + the headset LEDs in
+  the camera's view. Position vec stayed 0 until the camera/aiming is verified.
+
+## Panel & optics (Wikipedia + teardown references)
+- Panel: **modified Samsung Galaxy Note 3 display** (5.84", 1920×1080 OLED,
+  75 Hz, low persistence) — a teardown confirmed it includes the Note 3's
+  front panel itself. Portrait-oriented panel; rotation is a driver concern.
+- Lenses: pincushion-correct the barrel-distorted per-eye image.
+- ~175 g headset + control box + camera + cables.
+
+## Sync chain (owner-verified wiring)
+Box sync jack → camera sync port (3.5 mm, connected ✓). Hardware sync aligns
+the camera exposure with the headset's LED blink pattern. The headset's own
+sync port (under the faceplate) is for daisy-chaining additional devices.
+
+## Sources
+- Owner physical inspection (2026-12-14) — connector inventory
+- OpenHMD `src/drv_oculus_rift/` — USB protocol, display-info feature reports
+- Wikipedia (Oculus Rift DK2 section) — Note 3 panel, external camera tracking
+- BC-250 `lsusb` — USB IDs
