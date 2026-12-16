@@ -61,3 +61,24 @@ sync port (under the faceplate) is for daisy-chaining additional devices.
 - OpenHMD `src/drv_oculus_rift/` — USB protocol, display-info feature reports
 - Wikipedia (Oculus Rift DK2 section) — Note 3 panel, external camera tracking
 - BC-250 `lsusb` — USB IDs
+
+## The kwin disabled-output trap (2026-12-16, verified)
+
+The DK2 panel negotiates fine at the DRM level (connector `connected`, modes
+`1080x1920` — its native portrait EDID through the DP→HDMI adapter + control
+box), **but the desktop compositor (kwin) held the output DISABLED**:
+kwin's `~/.config/kwinoutputconfig.json` had a saved config for
+`connectorName: DP-1` bound to the MONITOR's EDID (LEN 25291); when the DK2
+(a different EDID hash) appeared on the same connector, kwin generated a new
+output entry **disabled** — `Enabled: 0` in kwin supportInformation,
+kernel `enabled=disabled`, DPMS `Off`, panel dark.
+
+**Symptoms triad:** DRM connector `connected` + modes present + kwin
+`Enabled: 0` → compositor config issue, not a signal issue. SteamVR reports
+error 496 ("cannot connect to headset") because its compositor cannot drive
+a kwin-disabled display.
+
+**Fix:** back up + delete `kwinoutputconfig.json`, then hotplug the display
+(unplug/replug the DP adapter) → kwin regenerates with all outputs enabled.
+kwin rewrites this file on every output change — never hand-edit it while
+kwin runs.
