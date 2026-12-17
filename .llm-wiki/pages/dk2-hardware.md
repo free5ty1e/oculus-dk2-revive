@@ -82,3 +82,12 @@ a kwin-disabled display.
 (unplug/replug the DP adapter) → kwin regenerates with all outputs enabled.
 kwin rewrites this file on every output change — never hand-edit it while
 kwin runs.
+
+## plasmalogin autologin facts (2026-12-16)
+- Fedora 45's display manager is **plasmalogin** (plasma-login-manager package),
+  NOT SDDM — SDDM-format configs in /etc/sddm.conf.d are IGNORED.
+- The real config: /etc/plasmalogin.conf ([Autologin] User/Session — existed
+  since Dec 1). Boot-time autologin works; **logout does not re-login without
+  `Relogin=true`** (key verified present in the binary's strings).
+- Owner added Relogin=true 2026-12-16 — logout now self-recovers into a fresh
+  session (which also re-applies the kwin output config on session start).
