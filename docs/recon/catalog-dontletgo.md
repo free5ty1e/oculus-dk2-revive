@@ -1,0 +1,151 @@
+# Catalog: Don_t Let Go (RT 7 or 8)
+_generated 2026-12-13T22:41:22-05:00 by tools/catalog.sh (static facts only)_
+
+## Executables
+### DLG_office1.3.exe
+- machine: i386 (exe, 32-bit)
+- imports:
+  -  ADVAPI32.dll
+  -  DNSAPI.dll
+  -  GDI32.dll
+  -  HID.DLL
+  -  IMM32.dll
+  -  IPHLPAPI.DLL
+  -  KERNEL32.dll
+  -  MSACM32.dll
+  -  ole32.dll
+  -  OLEAUT32.dll
+  -  OPENGL32.dll
+  -  SHELL32.dll
+  -  SHLWAPI.dll
+  -  USER32.dll
+  -  VERSION.dll
+  -  WINHTTP.dll
+  -  WINMM.dll
+  -  WS2_32.dll
+
+## VR-related DLLs (shim targets)
+### DLG_office1.3_Data/Plugins/OVRGamepad.dll
+- machine: i386 (32-bit)
+- imports:
+  -  KERNEL32.dll
+  -  MSVCP120.dll
+  -  MSVCR120.dll
+- LibOVR version markers:
+  - OVR_GamepadController
+- export-name candidates (strings heuristic):
+  - OVR_GamepadController_Destroy
+  - OVR_GamepadController_GetAxis
+  - OVR_GamepadController_GetButton
+  - OVR_GamepadController_Initialize
+  - OVR_GamepadController_SetVibration
+  - OVR_GamepadController_Update
+
+### DLG_office1.3_Data/Plugins/OVRPlugin.dll
+- machine: i386 (32-bit)
+- imports:
+  -  KERNEL32.dll
+- LibOVR version markers:
+  - OVR_CAPIShim
+  - ovr_ConfigureTracking
+  - ovr_Create
+  - ovr_CreateMirrorTextureD
+  - ovr_CreateMirrorTextureGL
+  - ovr_CreateSwapTextureSetD
+  - ovr_CreateSwapTextureSetGL
+  - ovr_Destroy
+  - ovr_DestroyMirrorTexture
+  - ovr_DestroySwapTextureSet
+  - OVR_DLL
+  - ovr_GetBool
+  - ovr_GetEnabledCaps
+  - ovr_GetFloat
+  - ovr_GetFloatArray
+  - ovr_GetFovTextureSize
+  - ovr_GetFrameTiming
+  - ovr_GetHmdDesc
+  - ovr_GetInputState
+  - ovr_GetInt
+  - ovr_GetLastErrorInfo
+  - ovr_GetRenderDesc
+  - ovr_GetString
+  - ovr_GetTimeInSeconds
+  - ovr_GetTrackingState
+  - ovr_GetVersionString
+  - ovr_Initialize
+  - ovr_InitializeRenderingShimVersion
+  - ovr_Lookup
+  - ovr_RecenterPose
+  - ovr_ResetBackOfHeadTracking
+  - ovr_ResetMulticameraTracking
+  - ovr_SetBool
+  - ovr_SetControllerVibration
+  - ovr_SetEnabledCaps
+  - ovr_SetFloat
+  - ovr_SetFloatArray
+  - ovr_SetInt
+  - ovr_SetQueueAheadFraction
+  - ovr_SetString
+- export-name candidates (strings heuristic):
+  - ovr_ConfigureTracking
+  - ovr_Create
+  - ovr_CreateMirrorTextureD3D11
+  - ovr_CreateMirrorTextureGL
+  - ovr_CreateSwapTextureSetD3D11
+  - ovr_CreateSwapTextureSetGL
+  - ovr_Destroy
+  - ovr_DestroyMirrorTexture
+  - ovr_DestroySwapTextureSet
+  - ovr_GetBool
+  - ovr_GetEnabledCaps
+  - ovr_GetFloat
+  - ovr_GetFloatArray
+  - ovr_GetFovTextureSize
+  - ovr_GetFrameTiming
+  - ovr_GetHmdDesc
+  - ovr_GetInputState
+  - ovr_GetInt
+  - ovr_GetLastErrorInfo
+  - ovr_GetRenderDesc
+  - ovr_GetString
+  - ovr_GetTimeInSeconds
+  - ovr_GetTrackingState
+  - ovr_GetVersionString
+  - ovr_Initialize
+  - ovr_InitializeRenderingShimVersion
+  - ovr_Lookup
+  - ovrp_BeginFrame
+  - ovrp_DestroyDistortionWindow
+  - ovrp_DismissHSW
+  - ovrp_EndEye
+  - ovrp_EndFrame
+  - ovrp_GetAdapterId
+  - ovrp_GetBatteryStatus
+  - ovrp_GetBufferCount
+  - ovrp_GetCaps
+  - ovrp_GetEyeAcceleration
+  - ovrp_GetEyeFrustum
+  - ovrp_GetEyePose
+  - ovrp_GetEyeTextureSize
+  - ovrp_GetEyeVelocity
+  - ovrp_GetFloat
+  - ovrp_GetInputState
+  - ovrp_GetNativePointer
+  - ovrp_GetNodePose
+  - ovrp_GetStatus
+  - ovrp_GetStatus2
+  - ovrp_GetString
+  - ovrp_GetTrackerFrustum
+  - ovrp_GetTrackerPose
+  - ovrp_Initialize
+  - ovrp_PreInitialize
+  - ovrp_RecenterPose
+  - ovrp_RecreateEyeTexture
+  - ovrp_ReleaseEyeTexture
+  - ovrp_SetCaps
+  - ovrp_SetControllerVibration
+  - ovrp_SetEyeTexture
+  - ovrp_SetFloat
+  - ovrp_SetOverlayQuad
+
+## Mode markers (direct/extended evidence)
