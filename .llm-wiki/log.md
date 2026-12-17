@@ -50,3 +50,29 @@ Remaining paths (next session):
 3. The LD_PRELOAD of a full patched libQt5Network copy (the internal-call
    visibility problem needs solving first).
 4. The iMac reference rig validates the DK2 meanwhile.
+## [2026-12-17] finding | IPC control-file protocol: vrserver announces with ASCII "WRYYY"
+vrserver -waitformonitor -ipccontrolfilepath FILE writes the 5-byte literal
+"WRYYY" to the control file and waits (~15-60 s timeout observed, variable).
+The control file is a REGULAR file (not a socket).
+
+Probes that FAILED to keep vrserver alive:
+- Appending "WRYYY" back to the file (content became WRYYYWRYYY) — vrserver
+  still exited in its timeout window. The protocol is probably fixed-offset/
+  memory-mapped or length-prefixed, not append-based.
+
+Observation constraints:
+- strace is NOT installed on bc250a — live syscall capture of the monitor's
+  file writes needs `sudo dnf install -y strace` (owner approval pending).
+- The vrmonitor now crashes < 5 s after launch (the Qt cert-patch neutralized
+  fromPath/fromData, but a second crash path exists via the QSslConfiguration
+  constructor's default certificate loading), so userspace polling of the IPC
+  file during a real monitor run keeps missing the window.
+
+Next steps:
+1. REA static analysis of vrmonitor/vrserver around the control-file
+   open/read/write sites — find the message framing (offsets, lengths,
+   expected reply magic). This is the REA use case from the plan.
+2. Or: sudo dnf install strace, then strace -f -e trace=openat,read,write
+   the real vrmonitor to capture the exact protocol exchange.
+3. The binary patch lives in the bc250 repo (vr/patch-sniper-qt.sh,
+   symbol-driven + reversible) and is captured by backup-repo-config.sh.
