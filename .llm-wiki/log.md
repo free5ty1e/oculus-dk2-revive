@@ -76,3 +76,23 @@ Next steps:
    the real vrmonitor to capture the exact protocol exchange.
 3. The binary patch lives in the bc250 repo (vr/patch-sniper-qt.sh,
    symbol-driven + reversible) and is captured by backup-repo-config.sh.
+## [2026-12-20] finding | DK2 panel power + compositor-direct display path
+The control box requires its AC adapter for the panel (USB = LED+EDID only).
+The compositor does not need kwin — it leases the display directly. The kwin
+config fight was the wrong problem; two hard wedges (parity-error signature)
+banned all kwin/DRM surgery on the BC-250. HPD left dead at driver level;
+power-cycle ritual pending. OpenHMD USB path verified healthy; the SteamVR
+driver binds the HMD; vrcompositor exits instantly only because there is no
+display to lease while HPD is wedged.
+
+## [2026-12-20] tooling | patch-sniper-qt.sh + enable-dk2-output.sh + display-watch.sh
+vrmonitor's Qt 5.15.2 + OpenSSL 4 cert-parse crash: symbol-driven binary patch
+(readelf-resolved, reversible, no sudo) — vrmonitor survived full sessions
+after. enable-dk2-output.sh: EDID-conditional kwin config patch with a
+systemd-unit stop/start and 3-cycle retry (kept for reference; kwin surgery
+now banned). display-watch.sh: DRM connector event logger.
+
+## [2026-12-20] wiki | legacy double-bracket links → real markdown links (both repos)
+The index/pages used name (markdown link) syntax that no renderer linkifies. Migrated to
+standard markdown links; lint-wiki.py updated in both repos to validate the
+new format (and to fail on any [[...]] regression).
