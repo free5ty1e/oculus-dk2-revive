@@ -1,0 +1,55 @@
+name: ci
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docs present
+        run: |
+          test -f README.md
+          test -f LICENSE
+          test -f docs/PLAN.md
+          test -f AGENTS.md
+          test -f .llm-wiki/index.md
+          echo "repo structure ✓"
+
+      - name: wiki lint — links resolve
+        run: python3 .github/scripts/lint-wiki.py
+
+      - name: recon catalogs are clean (no binary blobs committed)
+        run: |
+          ! git ls-files | grep -E "\.(dll|exe)$" && echo "no binaries tracked ✓"
+
+      - name: shell scripts (when present)
+        run: |
+          mapfile -t scripts < <(git ls-files '*.sh')
+          if [ ${#scripts[@]} -eq 0 ]; then echo "no scripts yet"; exit 0; fi
+          for f in "${scripts[@]}"; do bash -n "$f"; echo "  OK  $f"; done
+          shellcheck -S error "${scripts[@]}"
+
+  # activates automatically once the shim sources land in shim/
+  build-shim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install mingw-w64 (32+64-bit)
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64 cmake ninja-build
+      - name: build shim (32-bit; skipped until shim/ sources exist)
+        run: |
+          if [ -f shim/CMakeLists.txt ]; then
+            cmake -S shim -B build32 -DCMAKE_TOOLCHAIN_FILE=../cmake/mingw32.cmake
+            cmake --build build32
+          else
+            echo "no shim sources yet — build job is a placeholder"
+          fi

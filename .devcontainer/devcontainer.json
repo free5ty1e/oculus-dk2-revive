@@ -1,0 +1,13 @@
+{
+  "name": "dk2-revive",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y mingw-w64 binutils-mingw-w64 shellcheck p7zip-full git && echo 'dk2-revive devcontainer ready (mingw-w64 32+64-bit, objdump, shellcheck)'",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "eamodio.gitlens"]
+    }
+  }
+}
