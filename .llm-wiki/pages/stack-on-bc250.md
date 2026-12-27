@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-20
+updated: 2026-12-27
 tags: [bc250, steamvr, proton, elite, vivecraft]
 ---
 # The host VR stack (BC-250)
@@ -56,3 +56,56 @@ tags: [bc250, steamvr, proton, elite, vivecraft]
    Tools ready: `vr/enable-dk2-output.sh` (EDID-conditional config patch —
    use only if kwin ever needs DP-1 again), `vr/display-watch.sh` (DRM event
    logger), `vr/patch-sniper-qt.sh`.
+
+
+## FIRST LIGHT + the encoder barrier (2026-12-27) — the display saga, final form
+**The panel LIT for the first time**: a weston desktop rendered on the DK2 at
+its native 1080x1920@75. The recipe:
+1. Stop the desktop: `sudo systemctl stop plasmalogin` (kwin exits, releases
+   DRM master; the DRM-device ACLs are revoked with it — restore with
+   `sudo setfacl -m u:c:rw- /dev/dri/card1 /dev/dri/renderD128`)
+2. Run **seatd** for device access: `sudo systemctl start seatd` +
+   `sudo seatd -g c &` (libseat needs a seat: logind requires a seat session,
+   which a headless box doesn't have — seatd fills that role)
+3. `weston --backend=drm-backend.so` — **weston drives non-desktop connectors
+   as normal outputs** (kwin EXCLUDES them entirely; config entries, hash
+   matching, nothing forces kwin — three separate fabrication attempts failed)
+4. The DK2 becomes a wl_output at the native mode → the panel shows the
+   weston desktop
+
+**The compositor still cannot start under weston**: the lease search returns
+nil → `VRInitError_Compositor_CannotDRMLeaseDisplay`. Weston 15 does not
+advertise `wp_drm_lease_device_v1` (verified via wayland-info).
+
+**And weston's enable is cosmetic**: weston believes DP-1 is enabled but the
+kernel says disabled/Off — the modeset failed silently. Root cause:
+**DP-1 has no valid encoder** (`drm_info`: Encoders {0}, vs {1} on the
+healthy DP-2). No encoder = no display pipeline: kwin correctly skips it,
+weston's modeset fails, a lease has nothing to hand out. Correlates with the
+amdgpu `Failed to clear hpd(rx)` init errors — the same init pass allocates
+HPD + encoder resources.
+
+**The per-boot variance hypothesis**: the Dec-17 compositor transiently
+modeset the panel (1.7 s life, then exit — vrserver.previous.txt proves the
+compositor ALWAYS failed; the panel light was never a stable session). So the
+encoder allocation is FLAKY per boot → **the reboot lottery**: after each
+boot check `drm_info` — if DP-1's Encoders show a non-zero id, weston's
+output will work and the lease may too.
+
+**Infra lessons (the cost of this saga)**:
+- Steam's scout runtime SDL has NO kmsdrm driver (0 string refs; the host SDL
+  has 5) — the compositor's SDL direct-mode can't use the DRM path from the
+  runtime. LD_PRELOAD of the host SDL is scrubbed/mismatched (32-bit helpers
+  error; the preload path is unreliable).
+- The vrmonitor GUI crashes: SIGABRT (Qt-wayland vs weston 15), SIGFPE
+  (Xvfb + kmsdrm-preload env). The monitor UI needs its own display (Xvfb)
+  while the compositor owns the real one.
+- The DRM-device ACLs are revoked by logind when the session stops — every
+  headless DRM launch needs the setfacl first.
+- The hpd(rx) errors are a CONSTANT (8 per boot since Dec-13, including the
+  Dec-17 working boot) — not the regression; the encoder allocation is.
+
+**Tools built**: vr/patch-kwin-config.sh (the unlock→patch→lock→restart
+sequence with the chattr immutability against kwin's exit-save clobber),
+vr/set-dk2-config.sh (the entry-add variant). The kwin path is DEAD (the
+non-desktop exclusion is absolute); weston + seatd is the display stack.

@@ -96,3 +96,14 @@ now banned). display-watch.sh: DRM connector event logger.
 The index/pages used name (markdown link) syntax that no renderer linkifies. Migrated to
 standard markdown links; lint-wiki.py updated in both repos to validate the
 new format (and to fail on any [[...]] regression).
+## [2026-12-27] milestone | FIRST LIGHT — the DK2 panel displays (weston)
+Weston (seatd + drm-backend) drives the non-desktop DK2 connector as a normal
+output — the panel lit with the weston desktop at 1080x1920@75. kwin's
+non-desktop exclusion is absolute (three config-fabrication attempts failed —
+the edidHash matching is a dead end). The SteamVR compositor still exits:
+weston 15 doesn't advertise the DRM lease manager, and weston's own enable is
+cosmetic — DP-1 has NO valid encoder (drm_info Encoders {0}), so no modeset
+is possible. Per-boot variance hypothesis: the Dec-17 compositor transiently
+modeset the panel, so the encoder allocation is flaky — the reboot lottery
+(drm_info Encoders check per boot) is the active experiment. Wiki + tools
+updated (patch-kwin-config.sh, the weston/seatd recipe).

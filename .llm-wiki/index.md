@@ -1,6 +1,6 @@
 # dk2-revive wiki index
 
-Last updated: 2026-12-20 · 5 pages · maintained by the agent (see SCHEMA.md)
+Last updated: 2026-12-27 · 5 pages · maintained by the agent (see SCHEMA.md)
 
 ## The problem & the plan
 - [libovr-api-generations](pages/libovr-api-generations.md) — the 0.3→0.8 API surface we must reimplement
