@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-27
+updated: 2026-12-29
 tags: [bc250, steamvr, proton, elite, vivecraft]
 ---
 # The host VR stack (BC-250)
@@ -109,3 +109,29 @@ output will work and the lease may too.
 sequence with the chattr immutability against kwin's exit-save clobber),
 vr/set-dk2-config.sh (the entry-add variant). The kwin path is DEAD (the
 non-desktop exclusion is absolute); weston + seatd is the display stack.
+
+## The DP-1 output is dead at the hardware level (2026-12-29) — the adapter exonerated
+The decisive isolation test: the monitor connected DIRECTLY to the PC's
+DisplayPort (no adapter) → standby, no signal, on every input. Combined with
+the earlier HDMI-adapter failure, the DP-1 output is dead for EVERYTHING:
+- The AUX channel works (EDID reads, detection state, the DDC link alive)
+- The main link never trains (no signal on any sink, any adapter, any cable)
+- The HPD interrupts are dead (replugs produce zero kernel events)
+- The encoder allocation fails every boot (drm_info Encoders {0}; verified
+  identical on kernels 7.3.8 AND 7.3.9 — the kernel-update theory eliminated)
+- The non-desktop flag tracks the connector state (1 with the DK2, per the
+  DPCD/sink identity) — a symptom, not the cause
+- The full AC-unplug power drain does NOT clear it (the ritual tested twice)
+- The wedges: two parity-error hard hangs (Dec 20, Dec 29 — the second from
+  the amdgpu module unload attempt, which HUNG the system and is now BANNED:
+  the amdgpu display teardown deadlocks on this broken state)
+
+**Suspect: the GPU's DP-1 display pipeline hardware, damaged by the parity
+wedges.** Everything driver-side has been exhausted. Remaining software
+tests: the amdgpu.dcdebugmask boot param (the PSR/self-refresh disable), the
+module reload (high hang risk). If both fail: the DK2 on this GPU requires
+hardware repair or a different display path.
+
+**Side note**: the physical mouse on the BC-250 moves the RDP session's
+cursor — the krfb session grabs the local evdev inputs (a virtual-monitor
+setup quirk, harmless).

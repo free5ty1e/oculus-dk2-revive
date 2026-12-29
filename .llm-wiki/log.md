@@ -107,3 +107,10 @@ is possible. Per-boot variance hypothesis: the Dec-17 compositor transiently
 modeset the panel, so the encoder allocation is flaky — the reboot lottery
 (drm_info Encoders check per boot) is the active experiment. Wiki + tools
 updated (patch-kwin-config.sh, the weston/seatd recipe).
+## [2026-12-29] finding | the DP-1 output is dead at the hardware level
+The adapter-isolation test: the monitor direct on DisplayPort (no adapter) →
+no signal. The GPU's DP-1 is dead for every sink/cable/adapter combination.
+The AUX works; the main link, HPD, and encoder allocation are broken. The
+parity wedges (Dec 20, Dec 29) are the prime suspect for the hardware-level
+damage. The amdgpu module unload HANGS the system (banned). The remaining
+software tests: the dcdebugmask boot param, a supervised module reload.
