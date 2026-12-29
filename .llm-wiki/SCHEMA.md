@@ -7,7 +7,7 @@ history. The wiki compiles them into durable, interlinked knowledge.
 ## Conventions
 - **Clean-room**: never transcribe Oculus SDK code or redistribute binaries.
   ABI facts come from public SDK headers (archived) + observed behavior.
-- Every page: frontmatter (`updated:`, `tags:`), `[[wikilinks]]`, cited evidence.
+- Every page: frontmatter (`updated:`, `tags:`), `standard markdown links`, cited evidence.
 - Facts marked (measured) / (unverified) / (from public docs).
 - **Update policy**: after every completed unit of work that produced durable
   knowledge → ingest (update pages + index + log) and **consider capturing the
